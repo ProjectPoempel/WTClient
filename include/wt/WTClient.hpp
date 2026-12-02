@@ -19,6 +19,7 @@ struct WTDataset {
     float pm10 = FLT_MAX;
     float pm25 = FLT_MAX;
     uint16_t co2 = UINT16_MAX;
+    float lux = FLT_MAX;
 };
 
 class WTClient {

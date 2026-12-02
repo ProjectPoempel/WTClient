@@ -328,6 +328,10 @@ void WTClient::sendLiveData(const WTDataset& dataset) {
         bitmask |= WTP_VBIT_CO2;
         wtp_packet_write_u16(pkt, static_cast<uint16_t>(dataset.co2));
     }
+    if (dataset.lux != FLT_MAX) {
+        bitmask |= WTP_VBIT_LUX;
+        wtp_packet_write_float(pkt, dataset.lux);
+    }
 
     uint32_t endOffset = pkt->offset;
     pkt->offset = WTP_HEADER_SIZE + 8;
